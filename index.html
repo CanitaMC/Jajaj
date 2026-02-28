@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galaxia Natu ❤️</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    background:black;
+    font-family:Arial, sans-serif;
+}
+
+canvas{
+    display:block;
+}
+
+.galaxy-img{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:500px;
+    max-width:90%;
+    pointer-events:none;
+    filter: drop-shadow(0 0 40px violet)
+            drop-shadow(0 0 80px purple);
+    animation: rotateGalaxy 60s linear infinite;
+}
+
+@keyframes rotateGalaxy{
+    from{ transform:translate(-50%,-50%) rotate(0deg); }
+    to{ transform:translate(-50%,-50%) rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<img src="galaxia.jpg" class="galaxy-img">
+
+<canvas id="canvas"></canvas>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let centerX = canvas.width/2;
+let centerY = canvas.height/2;
+
+let mouseX = centerX;
+let mouseY = centerY;
+
+const texts = ["Natu❤️", "mi amor", "mi vida", "mi mujer"];
+
+let stars = [];
+
+for(let i=0;i<150;i++){
+    stars.push({
+        radius: Math.random()*300 + 100,
+        angle: Math.random()*Math.PI*2,
+        speed: (Math.random()*0.002)+0.001,
+        text: texts[Math.floor(Math.random()*texts.length)]
+    });
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    stars.forEach(star=>{
+        star.angle += star.speed;
+
+        let x = centerX + Math.cos(star.angle)*(star.radius + (mouseX-centerX)/8);
+        let y = centerY + Math.sin(star.angle)*(star.radius + (mouseY-centerY)/8);
+
+        ctx.fillStyle="white";
+        ctx.shadowBlur=20;
+        ctx.shadowColor="pink";
+        ctx.font="16px Arial";
+        ctx.fillText(star.text,x,y);
+    });
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+window.addEventListener("mousemove", e=>{
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+});
+
+window.addEventListener("touchmove", e=>{
+    mouseX = e.touches[0].clientX;
+    mouseY = e.touches[0].clientY;
+});
+</script>
+
+</body>
+</html>
